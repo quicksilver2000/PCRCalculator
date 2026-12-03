@@ -1,0 +1,10 @@
+.git
+Builds/
+Library/
+Temp/
+Obj/
+Logs/
+save/
+*.zip
+*.apk
+*.aab

@@ -1,0 +1,16 @@
+# MZQ (PCRCalculatorServer) 独立 NAS Compose 部署文件（默认端口 13201）
+# 镜像由 .github/workflows/build_docker_image.yml 自动构建（支持 linux/arm64 与 linux/amd64）
+
+services:
+  mzq:
+    image: ghcr.io/quicksilver2000/pcrcalculator:latest
+    container_name: autopcr_mzq
+    restart: unless-stopped
+    ports:
+      - "13201:13201"
+    environment:
+      - MZQ_PORT=13201
+      - PCRCALC_PERSISTENT_DATA_PATH=/app/data
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./mzq_data:/app/data
